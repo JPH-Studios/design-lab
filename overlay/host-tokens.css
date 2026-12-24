@@ -1,0 +1,564 @@
+/**
+ * Host-site tokens. Import once in the project (e.g. src/index.css).
+ * Design Lab writes these variables live. Default is light paper — not black SaaS.
+ */
+
+:root {
+  --color-paper: #f3f1eb;
+  --color-bg: #f3f1eb;
+  --color-surface: #fbfaf6;
+  --color-ink: #171610;
+  --color-text: #171610;
+  --color-muted: #6f6c63;
+  --color-line: #d9d5c9;
+  --color-border: #d9d5c9;
+  --color-accent: #2438c8;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Helvetica, Arial, sans-serif;
+  --space: 1.5rem;
+  --radius: 6px;
+  --elevation: none;
+
+  /* Type scale — Lab writes these. Change them and the site changes character
+     more than a palette swap does. */
+  --display-size: clamp(2.6rem, 6vw, 4.6rem);
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 1.04;
+  --body-size: 1.0625rem;
+  --body-leading: 1.65;
+  --measure: 66ch;
+
+  /* Prefixed aliases. Some projects group tokens as --type-* / --space-unit
+     instead of the short names. The Lab writes BOTH namespaces inline, so
+     these aliases only matter for a host that reads the prefixed name and
+     never declares it itself. If your project DOES declare
+     `--type-display-size` in its own :root, declare it as
+     `var(--display-size, <fallback>)` — a bare value there wins over this
+     import and the Typo-Skala tab goes dead. */
+  --type-display-size: var(--display-size);
+  --type-display-weight: var(--display-weight);
+  --type-display-tracking: var(--display-tracking);
+  --type-display-leading: var(--display-leading);
+  --type-body-size: var(--body-size);
+  --type-body-leading: var(--body-leading);
+  --type-measure: var(--measure);
+  --space-unit: var(--space);
+  --radius-base: var(--radius);
+  --shadow-base: var(--elevation);
+
+  /* Motion — Lab writes data-motion on <html>. */
+  --motion-duration: 420ms;
+  --motion-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  --dl-inspector-width: 0px;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  transition: padding-right 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+.display,
+[data-copy-id] {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+
+h1,
+.display {
+  font-size: var(--display-size);
+}
+
+h2 {
+  font-size: calc(var(--display-size) * 0.55);
+}
+
+h3 {
+  font-size: calc(var(--display-size) * 0.34);
+}
+
+/* Reading measure on the text element itself, never on a container — a `ch`
+   resolves against the font the element inherits, so a container cap is
+   measured in the wrong face and breaks display headlines. */
+p,
+li {
+  max-width: var(--measure);
+}
+
+p,
+li,
+label,
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-family: var(--font-body);
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: var(--elevation);
+}
+
+html[data-button="btn-outline"] .btn {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+html[data-button="btn-ghost"] .btn {
+  background: var(--color-surface);
+  border-color: transparent;
+  color: var(--color-ink);
+}
+
+html[data-button="btn-text"] .btn {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+  min-height: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html[data-button="btn-soft"] .btn {
+  background: color-mix(in srgb, var(--color-accent) 16%, var(--color-paper));
+  border-color: transparent;
+  color: var(--color-accent);
+}
+
+html[data-button="btn-wide"] .btn {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+}
+
+html[data-button="btn-accent"] .btn {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+html[data-button="btn-pill"] .btn {
+  border-radius: 999px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.card {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius);
+}
+
+html[data-card="card-editorial"] .card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+html[data-card="card-bordered"] .card {
+  border: 1px solid var(--color-line);
+  padding: var(--space);
+  box-shadow: none;
+}
+
+html[data-card="card-split"] .card,
+html[data-card="card-list"] .card {
+  border: 1px solid var(--color-line);
+  padding: var(--space);
+}
+
+html[data-card="card-quote"] .card {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0;
+  padding: 0 0 0 var(--space);
+  font-size: 1.2em;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+html[data-card="card-stat"] .card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-ink);
+  border-radius: 0;
+  padding: calc(var(--space) * 0.6) 0 0;
+  box-shadow: none;
+}
+
+html[data-card="card-stat"] .card > :first-child {
+  font-family: var(--font-display);
+  font-size: calc(var(--display-size) * 0.45);
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+}
+
+html[data-card="card-inset"] .card {
+  background: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  border: 0;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  padding: var(--space);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+
+.site-nav-links li {
+  max-width: none;
+}
+
+/* Every nav variant below has to change something on a nav that contains only
+   a wordmark and a list of links. v2 hid `.site-nav .btn`, so on a site with
+   no button in the nav — the common case — switching variants did nothing
+   visible and the Lab looked broken. */
+
+html[data-nav="nav-mark"] .site-nav-links,
+html[data-nav="nav-mark"] .site-nav .btn {
+  display: none;
+}
+
+html[data-nav="nav-minimal"] .site-nav .btn {
+  display: none;
+}
+
+html[data-nav="nav-minimal"] .site-nav-links {
+  gap: 0.9rem;
+  font-size: 0.9em;
+}
+
+html[data-nav="nav-centered"] .site-nav {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+html[data-nav="nav-centered"] .site-nav-links {
+  justify-content: center;
+}
+
+html[data-nav="nav-stacked"] .site-nav {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+html[data-nav="nav-underline"] .site-nav-links a {
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+html[data-nav="nav-underline"] .site-nav-links a:hover,
+html[data-nav="nav-underline"] .site-nav-links a:focus-visible {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+html[data-nav="nav-underline"] .site-nav .brand,
+html[data-nav="nav-underline"] .site-nav > :first-child {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85em;
+}
+
+html[data-nav="nav-blur"] .site-nav,
+html[data-nav="nav-blur"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.site-form input {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+html[data-login="login-inline"] .site-form .field-password {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- motion */
+
+/* Default is no motion at all. The Lab opts in by setting data-motion, so a
+   host that never mounts the Lab is never left with elements at opacity 0. */
+
+html[data-motion="motion-fade-up"] main > section,
+html[data-motion="motion-fade-up"] main > article,
+html[data-motion="motion-fade-up"] body > section,
+html[data-motion="motion-fade-up"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--motion-duration) var(--motion-ease),
+    transform var(--motion-duration) var(--motion-ease);
+}
+
+html[data-motion="motion-fade-up"] [data-dl-inview="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="motion-hover-lift"] .btn,
+html[data-motion="motion-hover-lift"] .card {
+  transition:
+    transform 160ms var(--motion-ease),
+    border-color 160ms var(--motion-ease);
+}
+
+html[data-motion="motion-hover-lift"] .btn:hover,
+html[data-motion="motion-hover-lift"] .card:hover {
+  transform: translateY(-2px);
+}
+
+html[data-motion="motion-poster"] main > section,
+html[data-motion="motion-poster"] main > article,
+html[data-motion="motion-poster"] body > section,
+html[data-motion="motion-poster"] [data-reveal] {
+  opacity: 0;
+  transition: opacity 120ms steps(3, end);
+}
+
+html[data-motion="motion-poster"] [data-dl-inview="true"] {
+  opacity: 1;
+}
+
+/* Poster hover switches state instead of easing into it. */
+html[data-motion="motion-poster"] .btn {
+  transition: none;
+}
+
+html[data-motion="motion-poster"] .btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* --- motion-stagger: sections fade up, their rows follow one by one ------ */
+
+html[data-motion="motion-stagger"] main > section,
+html[data-motion="motion-stagger"] main > article,
+html[data-motion="motion-stagger"] body > section,
+html[data-motion="motion-stagger"] [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+html[data-motion="motion-stagger"] [data-dl-inview="true"] {
+  opacity: 1;
+}
+
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *,
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr,
+html[data-motion="motion-stagger"] [data-dl-inview="true"] [data-stagger] > * {
+  animation: dl-stagger-in 380ms var(--motion-ease) backwards;
+}
+
+/* Twelve steps is enough for a nav, a list or a table on screen at once.
+   Row thirteen and beyond simply arrive with the last delay. */
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(1),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(1) { animation-delay: 0ms; }
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(2),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(2) { animation-delay: 55ms; }
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(3),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(3) { animation-delay: 110ms; }
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(4),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(4) { animation-delay: 165ms; }
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(5),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(5) { animation-delay: 220ms; }
+html[data-motion="motion-stagger"] [data-dl-inview="true"] > *:nth-child(n + 6),
+html[data-motion="motion-stagger"] [data-dl-inview="true"] tbody tr:nth-child(n + 6) { animation-delay: 275ms; }
+
+@keyframes dl-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- motion-clip-reveal: the headline is uncovered once ------------------ */
+
+html[data-motion="motion-clip-reveal"] main > section,
+html[data-motion="motion-clip-reveal"] main > article,
+html[data-motion="motion-clip-reveal"] body > section,
+html[data-motion="motion-clip-reveal"] [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+html[data-motion="motion-clip-reveal"] [data-dl-inview="true"] {
+  opacity: 1;
+}
+
+html[data-motion="motion-clip-reveal"] [data-dl-inview="true"] h1,
+html[data-motion="motion-clip-reveal"] [data-dl-inview="true"] h2,
+html[data-motion="motion-clip-reveal"] [data-dl-inview="true"] .display {
+  animation: dl-clip-in 620ms var(--motion-ease) backwards;
+}
+
+@keyframes dl-clip-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* --- motion-image-drift: the hero settles out of a slow push ------------- */
+
+html[data-motion="motion-image-drift"] main > section,
+html[data-motion="motion-image-drift"] main > article,
+html[data-motion="motion-image-drift"] body > section,
+html[data-motion="motion-image-drift"] [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+html[data-motion="motion-image-drift"] [data-dl-inview="true"] {
+  opacity: 1;
+}
+
+/* One-shot, not a loop: 18s from 1.06 to 1 and then it is over. A looping
+   Ken Burns is exactly the decorative motion this kit bans. */
+html[data-motion="motion-image-drift"] [data-asset-id] {
+  transform: scale(1.06);
+  transition: transform 18s linear;
+  will-change: transform;
+}
+
+html[data-motion="motion-image-drift"] [data-dl-inview="true"] [data-asset-id],
+html[data-motion="motion-image-drift"] [data-asset-id][data-dl-inview="true"] {
+  transform: scale(1);
+}
+
+/* --- motion-nav-shrink: the sticky header gives space back --------------- */
+
+html[data-motion="motion-nav-shrink"] main > section,
+html[data-motion="motion-nav-shrink"] main > article,
+html[data-motion="motion-nav-shrink"] body > section,
+html[data-motion="motion-nav-shrink"] [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--motion-duration) var(--motion-ease);
+}
+
+html[data-motion="motion-nav-shrink"] [data-dl-inview="true"] {
+  opacity: 1;
+}
+
+html[data-motion="motion-nav-shrink"] .site-nav,
+html[data-motion="motion-nav-shrink"] .site-header {
+  transition:
+    padding 220ms var(--motion-ease),
+    min-height 220ms var(--motion-ease),
+    box-shadow 220ms var(--motion-ease);
+}
+
+html[data-motion="motion-nav-shrink"][data-dl-scrolled="true"] .site-nav {
+  min-height: 2.4rem;
+  padding-block: 0.2rem;
+}
+
+html[data-motion="motion-nav-shrink"][data-dl-scrolled="true"] .site-header {
+  box-shadow: 0 1px 0 var(--color-line);
+}
+
+html[data-motion="motion-nav-shrink"][data-dl-scrolled="true"] .site-nav .brand,
+html[data-motion="motion-nav-shrink"][data-dl-scrolled="true"] .site-nav > :first-child {
+  font-size: 0.9em;
+}
+
+/* The choice never overrides the visitor. applyMotionToHost also forces
+   data-motion="none" and pins every element, so this is belt and braces —
+   which is correct for the one rule that must not fail. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] main > section,
+  html[data-motion] main > article,
+  html[data-motion] body > section,
+  html[data-motion] [data-reveal],
+  html[data-motion] [data-reveal] *,
+  html[data-motion] main > section > *,
+  html[data-motion] tbody tr,
+  html[data-motion] h1,
+  html[data-motion] h2,
+  html[data-motion] .display,
+  html[data-motion] [data-asset-id],
+  html[data-motion] .site-nav,
+  html[data-motion] .site-header,
+  html[data-motion] .btn,
+  html[data-motion] .card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Lab Graphics → applyAssetToHost */
+[data-asset-id] {
+  background-size: cover;
+  background-position: center;
+}

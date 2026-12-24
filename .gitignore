@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+preview/
+package.json
+package-lock.json
+SKILL.md
+AUDIT.md
+resources.md
+typography.md
+copy-patterns.md
+copy-principles.md

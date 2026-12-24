@@ -1,0 +1,276 @@
+# DESIGN.md
+
+> Copy this file into every project root as `DESIGN.md`.
+> Fill it **before** polishing UI. This file wins for brand-specific choices.
+
+**Project:** <!-- name -->  
+**One-liner:** <!-- what it is in one plain sentence -->  
+**Audience:** <!-- who -->  
+**Branche / Preset:** <!-- culture | hospitality | editorial | tools | product | studio | retail | civic | health | launch | (eigene) -->  
+**Mood:** <!-- 3 Wörter max, keine Adjektiv-Wolke -->  
+**Status:** <!-- idea / draft / shipping -->
+
+## Brand premise
+
+<!--
+EIN echtes Wort oder eine echte Sache aus der Welt dieses Subjekts, die die
+ganze Seite lehrt. Kein Adjektiv, kein Slogan.
+
+Beispiele: "Gewölbe" für ein Kellerkino. "Aussetzer" für eine Sprach-App.
+"Naht" für eine Schneiderei.
+
+Wenn eine Sektion diesem Wort nicht dient, gehört sie nicht auf die Seite.
+-->
+
+**Das Wort:**  
+**Was es auf der Seite tut:**
+
+## Signature element
+
+<!--
+Das eine laute Element. Alles andere bleibt ruhig, damit es liest.
+Test: Würde die Seite sich merklich ändern, wenn man es entfernt?
+Wenn nein, ist es kein Signature — dann irgendwo anders lauter werden.
+-->
+
+**Das Element:**  
+**Entfernt man es, fehlt:**
+
+## Startpunkt und Abweichung
+
+| Frage | Antwort |
+|-------|---------|
+| Gewähltes Preset | |
+| Theme aus dem Preset übernommen? | ja / nein — weil: |
+| Pairing aus dem Preset übernommen? | ja / nein — weil: |
+| Typo-Skala | |
+| Das `avoid` des Presets lautet | |
+| Fallen wir trotzdem rein? | nein / ja, absichtlich — weil: |
+
+Wenn Theme **und** Pairing unverändert aus dem Kit-Katalog kommen, steht hier
+die Begründung. Sonst: eigene recherchieren. Der Check-Scan meldet das.
+
+## North star
+
+<!-- One paragraph: what the first viewport must communicate. Not a slogan factory. -->
+
+> <!-- Optional pull-quote that captures the product moment -->
+
+## Design references
+
+| Ref | URL / file | Borrow (rhythm / type feel / layout) | Do not copy |
+|-----|------------|--------------------------------------|-------------|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+## What we keep
+
+- 
+- 
+- 
+
+## What we refuse (project + global anti-slop)
+
+Global bans always apply unless defended in the decision log:
+
+- Inter / Roboto / Arial / system-ui as the brand default
+- Purple / indigo / violet decorative gradients
+- Glassmorphism blobs, glow orbs, Midjourney mush as hero
+- Eyebrow + generic headline + exactly three identical icon cards
+- Zwei benachbarte Sections mit demselben Layout-Gerüst
+- Akzent überall statt in seltenen Dosen
+- Canvas als reines `#fff` oder `#000`
+- Em-dash spam; buzzword soup; invented stats / logos / quotes
+
+Die vier Klischee-Looks (als Default-Griff verboten, als echtes Material der
+Marke erlaubt — dann im Decision Log begründen):
+
+| Look | Trifft hier zu? |
+|------|-----------------|
+| Creme + Serif + Terrakotta | nein / ja, weil: |
+| Fast-Schwarz + Acid-Grün | nein / ja, weil: |
+| Fast-Schwarz + Amber + Kontrast-Serif | nein / ja, weil: |
+| Hairline-Border-Brutalismus | nein / ja, weil: |
+
+Project-specific refuses:
+
+- 
+- 
+
+## Voice
+
+| Prefer | Avoid |
+|--------|--------|
+| | |
+| | |
+
+**In the first 3 seconds** the visitor should understand:  
+*<!-- one sentence -->*
+
+## Visual system
+
+Sechs Töne, gezogen aus echten Fotos oder dem Material der Marke — nicht aus
+einem Preset. Kontrast rechnen, nicht schätzen: Ink, Muted und Accent jeweils
+≥ 4.5:1 gegen Paper.
+
+| Token | Value | Kontrast vs. Paper | Note |
+|-------|-------|--------------------|------|
+| Background / Paper | `#` | — | Woher kommt dieser Ton? |
+| Surface | `#` | | |
+| Ink / text | `#` | : 1 | |
+| Muted | `#` | : 1 | Wird für echten Text benutzt, nicht nur Deko |
+| Line / border | `#` | | Hairlines dürfen niedrig sein; interaktive Rahmen nicht |
+| Accent | `#` | : 1 | Nur CTA, Fokus, ein bis zwei Momente |
+| Display font | | | Headlines |
+| Body font | | | UI + paragraphs |
+| Optional mono | | | Code / data only |
+
+### Typo-Skala
+
+| Feld | Wert |
+|------|------|
+| Skala-Id | editorial / poster / quiet / compact / brut / eigene |
+| Display size | |
+| Display weight / tracking / leading | |
+| Body size / leading | |
+| Measure (ch) | |
+
+Kit-Themes als Fallback (`overlay/data/palettePresets.ts`), alle kontrastgeprüft:
+
+| Hell | Mittelton | Dunkel |
+|------|-----------|--------|
+| papier, sand*, wald, tinte, eis, ocker, ton | beton | nacht*, schiefer, tann, kupfer* |
+
+\* trägt eine Klischee-Warnung im Lab. Es gibt **keinen** Default — der
+Startpunkt kommt aus dem Preset oder aus `config.palettes` dieser Site.
+
+### Type rules
+
+- Research note: <!-- Fonts In Use / Typewolf / Fontshare / Collletttivo ref -->
+- Display: 
+- Body size / leading / measure: 
+- Buttons: 
+- Max families: 2 (+ optional mono)
+- Self-host?: <!-- yes if Collletttivo / League / Fontshare files -->
+
+### Motion
+
+- 
+- Intentional moves (2–3): 
+- Forbidden motion: shimmer, endless glow, decorative particles
+
+## Page structure
+
+1. **Nav:** 
+2. **Hero:** 
+3. **…:** 
+4. **Final CTA:** 
+5. **Footer:** 
+
+Rhythm: one section → one job. Vary layouts (not only 3-card grids).
+
+## Hero composition
+
+Desktop:
+
+| Left | Right / full-bleed |
+|------|---------------------|
+| | |
+
+Mobile order:
+
+Brand signal must survive without the nav wordmark.
+
+## Graphics inventory
+
+| Asset | Role | Source / prompt notes | Status |
+|-------|------|------------------------|--------|
+| Hero | | | todo / done |
+| Motif A | | | |
+| Loop / video | | | |
+| OG image | | | |
+
+## Font candidates (Graphics tab)
+
+Zwei bis drei **recherchierte** Pairings für diese Marke, nicht aus dem
+Kit-Katalog gegriffen. Quelle je Zeile angeben (Fonts In Use, Typ.io nach
+Branche, Fontshare, Collletttivo, Velvetyne, League).
+
+| Pairing | Display | Body | Quelle | Self-host? | Verdict |
+|---------|---------|------|--------|------------|---------|
+| A | | | | | candidate |
+| B | | | | | candidate |
+| C | | | | | **recommended** — why: |
+
+**Locked pairing:** <!-- after decision -->  
+**Warum nicht das Preset-Pairing:** <!-- oder: es ist das Preset-Pairing, weil -->
+
+## Copy map (before → after)
+
+See also `~/Desktop/jph/Design/copy-principles.md`.
+
+### Hero
+**Before:**  
+**After:**  
+**Why:**
+
+### Section …
+**Before:**  
+**After:**  
+**Why:**
+
+## Components (System lab)
+
+Pick variants in the Design Lab, then save the Decision-Log into this file:
+
+| Group | Active id | Notes |
+|-------|-----------|--------|
+| Button | btn-solid / outline / ghost / text / soft | |
+| Card | editorial / bordered / split / list | Avoid 3 identical icon cards |
+| Login / form | compact / stacked / inline / split | Visible labels |
+| Nav | wordmark-cta / minimal / mark | |
+
+Spacing / radius / shadow ids: 
+
+## Accessibility / lock
+
+Spacing / radius / shadow (site-wide theme, from this project's refs):
+
+- Spacing: 
+- Radius: 
+- Shadow: 
+
+Save from Lab pastes a Decision-Log block below. Preview ≠ file until this doc / config is updated. 
+
+## Copy map (before → after)
+
+See `~/Desktop/jph/Design/copy-principles.md` and `copy-patterns.md`.
+Copy lab score = catalog hits (Wikipedia / Humanizer), not a fake detector.
+
+## Buyer language (vor der Copy)
+
+Echte Reviews und Foren dieser Nische gelesen. Wörtliche Formulierungen, keine
+Paraphrasen.
+
+| Was | Deren Worte | Quelle |
+|-----|-------------|--------|
+| Schmerz | | |
+| Gewünschtes Ergebnis | | |
+| Einwand, der bremst | | |
+
+## Decision log
+
+Jede sichtbare Entscheidung eine Zeile. Das Lab liefert per Save einen fertigen
+Block zum Einfügen — inklusive `designLabConfig.ts`-Patch.
+
+| Date | Decision | Why |
+|------|----------|-----|
+| | | |
+
+## Implementation notes
+
+- Stack: 
+- Token file / CSS variables: 
+- Design Lab: copy overlay; `host-tokens.css`; Lab-Pill + tabs oben. Save = Clipboard in Decision log.
+- When editing visuals or copy, re-read **What we refuse**
